@@ -1,0 +1,1 @@
+import"./chunk-I7XXYURA.js";function buildBetaNudge(betaOpen,betaOptIn){return betaOpen!==!0||betaOptIn===!0?null:"\u{1F9EA} Beta's open \u2014 run `terminalhire beta` to join as a Founding Contributor"}export{buildBetaNudge};

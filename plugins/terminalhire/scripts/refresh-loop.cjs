@@ -38,7 +38,7 @@
 'use strict';
 
 const { spawnSync } = require('node:child_process');
-const { readFileSync, writeFileSync, unlinkSync } = require('node:fs');
+const { readFileSync, writeFileSync, unlinkSync, existsSync } = require('node:fs');
 const { join, dirname, basename, normalize } = require('node:path');
 const { homedir } = require('node:os');
 // The state dir holds key material, so it must be created at 0700 — a bare
@@ -49,6 +49,7 @@ const { homedir } = require('node:os');
 const { ensureStateDir } = require('./state-dir.cjs');
 
 const PLUGIN_ROOT = process.argv[2] || join(dirname(__filename), '..');
+const REFRESH_BIN = join(PLUGIN_ROOT, 'dist', 'bin', 'jpi-refresh.js');
 const DISPATCH = join(PLUGIN_ROOT, 'dist', 'bin', 'jpi-dispatch.js');
 
 // Seconds between ticks.
@@ -424,7 +425,8 @@ function tickEnv(base = process.env) {
 /** One refresh tick — fail-closed (never throws, never blocks the loop). */
 function runTick() {
   try {
-    spawnSync(process.execPath, [DISPATCH, 'refresh'], {
+    const args = existsSync(REFRESH_BIN) ? [REFRESH_BIN] : [DISPATCH, 'refresh'];
+    spawnSync(process.execPath, args, {
       stdio: 'ignore',
       env: tickEnv(),
     });

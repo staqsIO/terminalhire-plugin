@@ -1,0 +1,1 @@
+var POSTER_REVIEWED="poster",CLAIMANT_NOTICE="The poster reviews this work by hand. We don't run tests on it.",HISTORY_LINE="Submitted for the poster's review.";export{POSTER_REVIEWED,CLAIMANT_NOTICE,HISTORY_LINE};
